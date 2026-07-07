@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://rq3hxih06dlt"]
+
+[ext_resource type="Script" uid="uid://co8bj5b4dj8cg" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://bwnf8a4adc0n5" path="res://assets/PLACEHOLDERS/top-down-vamp-base.png" id="2_qhqgy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqap4"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2c7ny"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqap4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0jhex"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38am0"]
+size = Vector2(6, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xfidv"]
+radius = 5.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1403423009]
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1727993584]
+sprite_frames = SubResource("SpriteFrames_2c7ny")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1450477875]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_0jhex")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1201600886]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=406988179]
+shape = SubResource("RectangleShape2D_38am0")
+debug_color = Color(0.95815116, 0.17085502, 0.3022905, 0.41960785)
+
+[node name="SwordHitbox" type="Area2D" parent="." unique_id=1438321011]
+collision_layer = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwordHitbox" unique_id=1816898975]
+position = Vector2(0, 12)
+shape = SubResource("CircleShape2D_xfidv")
+debug_color = Color(0.427411, 0.7551746, 0.0880237, 0.41960785)
